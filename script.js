@@ -7,6 +7,9 @@ const nav=document.getElementById("nav")
 burger.addEventListener("click", () => {
     nav.classList.toggle("open");
 });
+nav.querySelectorAll("a").forEach(a =>
+    a.addEventListener("click", () => nav.classList.remove("open"))
+);
 const track=document.querySelector(".track");
 const zad=document.querySelector(".btn-gallery");
 const pered=document.querySelector(".btn-gallery1");
@@ -15,7 +18,7 @@ const box=document.querySelector(".dots");
     slides.forEach((_, i) => {
         const dot=document.createElement("button");
         dot.className="dot";
-        dot.setAttribute("arial-label","Фото " + (i+1));
+        dot.setAttribute("aria-label","Фото " + (i+1));
         dot.addEventListener("click", () => {
             track.scrollTo(
                 { left: i * track.clientWidth, behavior:"smooth"});
@@ -68,12 +71,12 @@ form.addEventListener("submit", function(e){
         ok=false;
     }
 
-    const emailprov=form.email.value.trim();
+    const emailprov=form.mail.value.trim();
     if(emailprov !==""){
         const emailreg=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         if(!emailreg.test(emailprov)){
-            document.getElementById("error_email").textContent="Введите ваоидное имя почты";
+            document.getElementById("error_email").textContent="Введите валидное имя почты";
        ok=false;
         }
 

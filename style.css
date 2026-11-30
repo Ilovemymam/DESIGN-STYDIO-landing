@@ -284,7 +284,7 @@ h2{
 .top1 p{
     margin: 3px 10px;
 }
-.top h3,
+
 .top1 h3{
     margin: 10px 10px;
 }
@@ -311,6 +311,17 @@ h2{
     
 }
 
+.zakaz a,.zakaz.per a
+{
+    display: block;
+    width: 100%;
+    color:inherit;
+}
+.btn a{
+     display: block;
+    width: 100%;
+    color:inherit;
+}
 
 .left{
     padding: 30px 150px 30px 15px;
@@ -779,13 +790,13 @@ form{
     font-size: 35px;
 }
 input:focus{
-    border-color: #2f3cf0;
+    border-color: #A68A64;
 }
 select:focus{
-    border-color: #2f3cf0;
+    border-color: #A68A64;
 }
 textarea:focus{
-    border-color: #2f3cf0;
+    border-color: #A68A64;
 }
 .forma button{
     max-width: 300px;
@@ -1236,6 +1247,13 @@ svg{
     .carta h2{
         margin: 20px;
     }
+    .day {
+        font-size: 25px;
+    }
+    .top h3,.top1 h3{
+        font-size: 18px;
+    }
+    
 }
 @media(max-width:800px){
     .track{
