@@ -762,7 +762,17 @@ form{
 .forma2{
     display: flex;
     justify-content: center;
-    margin-top: 30px;;
+    margin-top: 30px;
+}
+.forma2:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+
+.forma2:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
 }
 .forma label{
     font-size: 20px;

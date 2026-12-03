@@ -46,52 +46,76 @@ pered.addEventListener("click", () =>{
 
 update();
    
+const scriptURL = "https://script.google.com/macros/s/AKfycbzNpeCZg733pEqc3CPU3Ah3eo7fgwzQ92UV8G_oEg88noea05OMbNTD98nwQGM_5dlvpw/exec";
 
-
-
-
-const form=document.getElementById("form")
-form.addEventListener("submit", function(e){
+const form = document.getElementById("form");
+form.addEventListener("submit", function(e) {
     e.preventDefault();
 
-    document.getElementById("error").textContent="";
-    document.getElementById("error_phone").textContent="";
-    document.getElementById("error_email").textContent="";
+    document.getElementById("error").textContent = "";
+    document.getElementById("error_phone").textContent = "";
+    document.getElementById("error_email").textContent = "";
 
-    let ok=true;
-    const nameval=form.name.value.trim();
-    const namereg=/^[а-яА-ЯёЁa-zA-Z\s-]+$/;
-    if (form.name.value.trim().length < 2 || !namereg.test(nameval)){
-        document.getElementById("error").textContent="Введите Имя";
-        ok=false;
+    let ok = true;
+    const nameval = form.name.value.trim();
+    const namereg = /^[а-яА-ЯёЁa-zA-Z\s-]+$/;
+    if (nameval.length < 2 || !namereg.test(nameval)) {
+        document.getElementById("error").textContent = "Введите Имя";
+        ok = false;
     }
 
-    if(form.phone.value.replace(/\D/g, "").length < 10) {
-        document.getElementById("error_phone").textContent="Введите номер";
-        ok=false;
+    if (form.phone.value.replace(/\D/g, "").length < 10) {
+        document.getElementById("error_phone").textContent = "Введите номер";
+        ok = false;
     }
 
-    const emailprov=form.mail.value.trim();
-    if(emailprov !==""){
-        const emailreg=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        if(!emailreg.test(emailprov)){
-            document.getElementById("error_email").textContent="Введите валидное имя почты";
-       ok=false;
+    const emailprov = form.mail.value.trim();
+    if (emailprov !== "") {
+        const emailreg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailreg.test(emailprov)) {
+            document.getElementById("error_email").textContent = "Введите валидное имя почты";
+            ok = false;
         }
-
-    
     }
 
-   if (!ok) return;
-   const pop=document.querySelector(".pop");
-   pop.classList.add("x")
-        
-   
-    form.reset();
+    if (!ok) return;
 
-    setTimeout(function(){
-        pop.classList.remove("x");
+    const formData = new URLSearchParams(new FormData(form));
+    const btn = form.querySelector('button[type="submit"]');
+    const originalText = btn.textContent;
 
-    }, 2000);
+    btn.disabled = true;
+    btn.textContent = "Отправка...";
+
+    fetch(scriptURL, {
+        method: "POST",
+        mode: "no-cors",
+        body: formData
+    })
+    .then(() => {
+        const pop = document.querySelector(".pop");
+        pop.classList.add("x");
+        form.reset();
+
+        setTimeout(function() {
+            pop.classList.remove("x");
+        }, 2000);
+    })
+    .catch(error => {
+        alert("Ошибка при отправке. Попробуйте ещё раз.");
+    })
+    .finally(() => {
+        btn.disabled = false;
+        btn.textContent = originalText;
+    });
+    
+    
 });
+
+
+
+
+
+
+
+
